@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE680"/>
+      <stop offset="60%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#997A15"/>
+    </radialGradient>
+    <radialGradient id="rubyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF3366"/>
+      <stop offset="70%" stop-color="#B3002D"/>
+      <stop offset="100%" stop-color="#66001A"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="240" fill="#0F051D"/>
+
+  <!-- Horizontal Thread Band -->
+  <rect x="0" y="244" width="512" height="24" fill="url(#goldGlow)"/>
+  <rect x="0" y="250" width="512" height="12" fill="#800000"/>
+
+  <!-- Decorative Thread Beads -->
+  <circle cx="70" cy="256" r="16" fill="url(#goldGlow)" stroke="#4A3B07" stroke-width="2"/>
+  <circle cx="120" cy="256" r="20" fill="url(#rubyGlow)" stroke="#D4AF37" stroke-width="3"/>
+  <circle cx="170" cy="256" r="16" fill="url(#goldGlow)" stroke="#4A3B07" stroke-width="2"/>
+
+  <circle cx="342" cy="256" r="16" fill="url(#goldGlow)" stroke="#4A3B07" stroke-width="2"/>
+  <circle cx="392" cy="256" r="20" fill="url(#rubyGlow)" stroke="#D4AF37" stroke-width="3"/>
+  <circle cx="442" cy="256" r="16" fill="url(#goldGlow)" stroke="#4A3B07" stroke-width="2"/>
+
+  <!-- Golden Sunburst / Petals Outer Centerpiece -->
+  <g filter="url(#shadow)">
+    <!-- 12 Petal Star -->
+    <path d="M256,96 L272,160 L336,120 L320,184 L396,184 L348,232 L416,256 L348,280 L396,328 L320,328 L336,392 L272,352 L256,416 L240,352 L176,392 L192,328 L116,328 L164,280 L96,256 L164,232 L116,184 L192,184 L176,120 L240,160 Z" fill="url(#goldGlow)" stroke="#80630C" stroke-width="4"/>
+
+    <!-- Outer Golden Ring -->
+    <circle cx="256" cy="256" r="130" fill="url(#goldGlow)" stroke="#594608" stroke-width="3"/>
+
+    <!-- Middle Ruby Circle -->
+    <circle cx="256" cy="256" r="105" fill="url(#rubyGlow)" stroke="#D4AF37" stroke-width="6"/>
+
+    <!-- Inner Gold Ring -->
+    <circle cx="256" cy="256" r="70" fill="url(#goldGlow)" stroke="#FFF" stroke-opacity="0.4" stroke-width="3"/>
+
+    <!-- Center Ruby Gem -->
+    <circle cx="256" cy="256" r="45" fill="url(#rubyGlow)" stroke="#FFE680" stroke-width="4"/>
+
+    <!-- Center Gold Dot -->
+    <circle cx="256" cy="256" r="16" fill="#FFF2B2"/>
+  </g>
+</svg>

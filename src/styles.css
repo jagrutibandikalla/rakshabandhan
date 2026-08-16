@@ -1,0 +1,216 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-champagne: var(--champagne);
+  --color-wine: var(--wine);
+  --color-burgundy: var(--burgundy);
+  --color-crimson: var(--crimson);
+  --color-midnight: var(--midnight);
+  --color-ivory: var(--ivory);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Dancing Script", cursive;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --midnight: oklch(0.16 0.03 20);
+  --wine: oklch(0.24 0.09 15);
+  --burgundy: oklch(0.31 0.12 12);
+  --crimson: oklch(0.45 0.18 18);
+  --gold: oklch(0.79 0.13 84);
+  --gold-soft: oklch(0.88 0.08 88);
+  --champagne: oklch(0.93 0.04 88);
+  --ivory: oklch(0.96 0.015 85);
+
+  --background: var(--midnight);
+  --foreground: var(--ivory);
+  --card: oklch(0.21 0.05 18);
+  --card-foreground: var(--ivory);
+  --popover: oklch(0.19 0.045 18);
+  --popover-foreground: var(--ivory);
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.18 0.04 20);
+  --secondary: oklch(0.26 0.07 15);
+  --secondary-foreground: var(--champagne);
+  --muted: oklch(0.26 0.05 18);
+  --muted-foreground: oklch(0.75 0.03 80);
+  --accent: var(--crimson);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.79 0.13 84 / 22%);
+  --input: oklch(0.79 0.13 84 / 28%);
+  --ring: oklch(0.79 0.13 84 / 55%);
+
+  --gradient-royal: linear-gradient(160deg, var(--midnight) 0%, var(--wine) 55%, var(--midnight) 100%);
+  --gradient-gold: linear-gradient(100deg, oklch(0.72 0.11 70), var(--gold-soft) 45%, oklch(0.7 0.12 66));
+  --shadow-lux: 0 30px 90px -40px oklch(0 0 0 / 80%);
+  --shadow-glow: 0 0 60px -12px oklch(0.79 0.13 84 / 45%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--midnight);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: oklch(0.79 0.13 84 / 30%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-royal {
+  background: var(--gradient-royal);
+}
+
+@utility glass-panel {
+  background: oklch(0.24 0.05 18 / 55%);
+  backdrop-filter: blur(18px);
+  border: 1px solid oklch(0.79 0.13 84 / 22%);
+  box-shadow: var(--shadow-lux);
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.79 0.13 84 / 65%),
+    transparent
+  );
+}
+
+@utility lux-shadow {
+  box-shadow: var(--shadow-lux);
+}
+
+@utility gold-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility font-hand {
+  font-family: var(--font-hand);
+}
+
+@utility tracking-luxe {
+  letter-spacing: 0.32em;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(2deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--dx, 20px), -110vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@utility float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+/* Complete removal of any potential Lovable branding, badges, or watermarks */
+[class*="lovable"],
+[id*="lovable"],
+[data-lovable],
+a[href*="lovable.dev"],
+iframe[src*="lovable"],
+#gpt-engineer-badge,
+.gpt-engineer-badge,
+div[style*="lovable"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
