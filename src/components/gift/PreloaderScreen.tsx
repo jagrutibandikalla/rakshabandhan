@@ -42,13 +42,13 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, filter: "blur(6px)", scale: 1.03 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#ffffff_0%,#fdfbf7_50%,#f6f0e6_100%)] font-sans text-foreground selection:bg-gold selection:text-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[image:var(--preloader-bg)] font-sans text-foreground selection:bg-gold selection:text-white"
         >
           {/* 1. Ambient Warm Gold & Ruby Radial Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[650px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.14)_0%,rgba(128,0,32,0.08)_50%,transparent_70%)] blur-[120px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[650px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.22)_0%,rgba(128,0,32,0.12)_50%,transparent_70%)] blur-[120px] pointer-events-none" />
 
           {/* 2. Traditional Mandala Watermark Pattern */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07]">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.10]">
             <svg viewBox="0 0 500 500" className="size-[800px] text-gold">
               <g stroke="currentColor" strokeWidth="1" fill="none">
                 <circle cx="250" cy="250" r="230" strokeDasharray="4 4" />
@@ -68,21 +68,21 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
           </div>
 
           {/* 3. Floating Golden Dust Particles */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-60">
+          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-75">
             <motion.div
               animate={{ y: [-10, -50, -10], opacity: [0.3, 0.8, 0.3] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-1/3 left-1/4 size-1.5 rounded-full bg-gold/70 shadow-[0_0_8px_#D4AF37]"
+              className="absolute top-1/3 left-1/4 size-1.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37]"
             />
             <motion.div
               animate={{ y: [0, -40, 0], opacity: [0.2, 0.7, 0.2] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute top-2/3 right-1/4 size-2 rounded-full bg-amber-300/80 shadow-[0_0_10px_#FFE680]"
+              className="absolute top-2/3 right-1/4 size-2 rounded-full bg-amber-300 shadow-[0_0_10px_#FFE680]"
             />
             <motion.div
               animate={{ y: [-20, -60, -20], opacity: [0.4, 0.9, 0.4] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute bottom-1/3 left-1/3 size-1 rounded-full bg-gold/90 shadow-[0_0_6px_#D4AF37]"
+              className="absolute bottom-1/3 left-1/3 size-1 rounded-full bg-gold shadow-[0_0_6px_#D4AF37]"
             />
           </div>
 
@@ -208,7 +208,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
                 initial={{ opacity: 0, y: 14, letterSpacing: "0.18em" }}
                 animate={{ opacity: 1, y: 0, letterSpacing: "0.08em" }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-                className="font-serif text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 sm:text-4xl drop-shadow-[0_2px_12px_rgba(212,175,55,0.25)]"
+                className="font-serif text-3xl font-bold text-[image:var(--preloader-text)] sm:text-4xl drop-shadow-[0_2px_14px_rgba(212,175,55,0.4)]"
               >
                 Happy Rakshabandhan
               </motion.h1>
@@ -217,7 +217,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.9 }}
-                className="text-[0.7rem] uppercase tracking-[0.24em] font-sans font-medium text-champagne/80 sm:text-xs"
+                className="text-xs sm:text-sm uppercase tracking-[0.24em] font-sans font-semibold text-[image:var(--preloader-subtext)] drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]"
               >
                 A celebration of the bond that lasts forever
               </motion.p>
@@ -228,7 +228,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1.1 }}
-              className="text-[11px] font-mono tracking-widest text-gold/70"
+              className="text-xs font-mono font-bold tracking-widest text-[image:var(--preloader-subtext)] drop-shadow-[0_1px_4px_rgba(212,175,55,0.4)]"
             >
               {progress}%
             </motion.div>
