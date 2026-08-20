@@ -83,6 +83,7 @@ html.dark {
   --glass-bg: oklch(0.24 0.05 18 / 55%);
   --glass-border: oklch(0.79 0.13 84 / 22%);
   --hero-overlay: radial-gradient(105% 75% at 50% 45%, oklch(0.13 0.03 20 / 0.62), oklch(0.13 0.03 20 / 0.86) 55%, oklch(0.11 0.02 20 / 0.97));
+  --hero-bottom-fade: linear-gradient(to top, var(--midnight), transparent);
   --modal-overlay: rgba(16, 10, 20, 0.85);
   --sweets-overlay: linear-gradient(to top, oklch(0.14 0.03 20 / 0.9), transparent);
   --sweets-rakhi-bg: radial-gradient(circle, oklch(0.34 0.1 16), var(--midnight));
@@ -132,7 +133,8 @@ body.light {
 
   --glass-bg: rgba(255, 255, 255, 0.86);
   --glass-border: oklch(0.65 0.16 75 / 25%);
-  --hero-overlay: radial-gradient(105% 75% at 50% 45%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.75) 55%, rgba(250, 246, 240, 0.96));
+  --hero-overlay: radial-gradient(105% 75% at 50% 45%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.28) 55%, rgba(250, 246, 240, 0.58));
+  --hero-bottom-fade: linear-gradient(to top, rgba(250, 246, 240, 0.75), transparent);
   --modal-overlay: rgba(0, 0, 0, 0.40);
   --sweets-overlay: linear-gradient(to top, rgba(255, 255, 255, 0.95), transparent);
   --sweets-rakhi-bg: radial-gradient(circle, #ffffff, var(--midnight));

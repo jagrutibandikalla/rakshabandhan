@@ -31,10 +31,10 @@ export function Hero() {
         initial={{ scale: 1.16 }}
         animate={{ scale: 1 }}
         transition={{ duration: 14, ease: "easeOut" }}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 size-full object-cover opacity-95 brightness-[1.03] contrast-[1.05]"
       />
       <div className="absolute inset-0 bg-[image:var(--hero-overlay)]" />
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-[linear-gradient(to_top,var(--midnight),transparent)]" />
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-[image:var(--hero-bottom-fade)]" />
       <GoldDust count={30} />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
