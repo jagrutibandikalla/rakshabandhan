@@ -33,7 +33,7 @@ export function Hero() {
         transition={{ duration: 14, ease: "easeOut" }}
         className="absolute inset-0 size-full object-cover opacity-95 brightness-[1.03] contrast-[1.05]"
       />
-      <div className="absolute inset-0 bg-[image:var(--hero-overlay)] backdrop-blur-[5px] sm:backdrop-blur-[7px]" />
+      <div className="absolute inset-0 bg-[image:var(--hero-overlay)]" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-[image:var(--hero-bottom-fade)]" />
       <GoldDust count={30} />
 
@@ -50,7 +50,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 34, filter: "blur(16px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1.6, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 text-balance text-[2.6rem] font-medium leading-[1.02] text-champagne sm:text-7xl lg:text-8xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.14)] dark:drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
+          className="mt-6 text-balance text-[2.6rem] font-bold leading-[1.02] text-transparent bg-clip-text bg-gradient-to-r from-[#FFE680] via-[#D4AF37] to-[#B38728] sm:text-7xl lg:text-8xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]"
         >
           Happy Rakshabandhan
         </motion.h1>
@@ -59,7 +59,7 @@ export function Hero() {
           initial={{ opacity: 0, letterSpacing: "0.6em", filter: "blur(12px)" }}
           animate={{ opacity: 1, letterSpacing: "0.34em", filter: "blur(0px)" }}
           transition={{ duration: 1.8, delay: 1.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 text-[0.68rem] font-semibold uppercase text-gold sm:text-sm drop-shadow-[0_1px_6px_rgba(0,0,0,0.15)]"
+          className="mt-6 text-[0.68rem] font-bold uppercase text-amber-200 sm:text-sm drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
         >
           My Dearest {story.brotherName || "Brother"}
         </motion.p>
@@ -68,7 +68,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, delay: 2.7 }}
-          className="mt-8 max-w-md text-pretty font-hand text-2xl font-medium text-foreground sm:text-3xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.12)]"
+          className="mt-8 max-w-md text-pretty font-hand text-2xl font-medium text-white sm:text-3xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
         >
           “Some bonds are not explained. They are simply felt.”
         </motion.p>
