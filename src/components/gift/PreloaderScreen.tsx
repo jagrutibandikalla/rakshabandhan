@@ -34,17 +34,17 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
     <AnimatePresence>
       {loading && (
         <motion.div
-          key="luxury-preloader-straight"
+          key="luxury-preloader-white"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, filter: "blur(6px)", scale: 1.03 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-transparent font-sans text-foreground selection:bg-gold selection:text-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-white font-sans text-foreground selection:bg-gold selection:text-white"
         >
-          {/* Ambient Soft Gold Radial Aura */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[650px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.20)_0%,rgba(128,0,32,0.10)_50%,transparent_70%)] blur-[120px] pointer-events-none" />
+          {/* Ambient Warm Golden Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.15)_0%,rgba(255,248,235,0.6)_50%,transparent_70%)] blur-[100px] pointer-events-none" />
 
-          {/* Floating Golden Dust Particles */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-75">
+          {/* Floating Golden Particles */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-60">
             <motion.div
               animate={{ y: [-10, -50, -10], opacity: [0.3, 0.8, 0.3] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -53,7 +53,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
             <motion.div
               animate={{ y: [0, -40, 0], opacity: [0.2, 0.7, 0.2] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute top-2/3 right-1/4 size-2 rounded-full bg-amber-300 shadow-[0_0_10px_#FFE680]"
+              className="absolute top-2/3 right-1/4 size-2 rounded-full bg-amber-400 shadow-[0_0_10px_#D4AF37]"
             />
             <motion.div
               animate={{ y: [-20, -60, -20], opacity: [0.4, 0.9, 0.4] }}
@@ -62,7 +62,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
             />
           </div>
 
-          {/* Main Central Luxury Preloader Container */}
+          {/* Main Central Preloader Container */}
           <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-lg w-full space-y-8">
             
             {/* Rakhi Centerpiece Graphic */}
@@ -74,7 +74,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
             >
               {/* Silk Threads extending outward */}
               <div className="absolute -left-28 sm:-left-36 top-1/2 -translate-y-1/2 flex items-center gap-1.5 opacity-85 pointer-events-none">
-                <div className="w-20 sm:w-28 h-0.5 bg-gradient-to-r from-transparent via-gold to-amber-400" />
+                <div className="w-20 sm:w-28 h-0.5 bg-gradient-to-r from-transparent via-gold to-amber-500" />
                 <div className="size-2 rounded-full bg-gold shadow-[0_0_6px_#D4AF37]" />
                 <div className="size-3 rounded-full bg-[#990026] border border-gold" />
               </div>
@@ -82,19 +82,19 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
               <div className="absolute -right-28 sm:-right-36 top-1/2 -translate-y-1/2 flex items-center gap-1.5 opacity-85 pointer-events-none">
                 <div className="size-3 rounded-full bg-[#990026] border border-gold" />
                 <div className="size-2 rounded-full bg-gold shadow-[0_0_6px_#D4AF37]" />
-                <div className="w-20 sm:w-28 h-0.5 bg-gradient-to-l from-transparent via-gold to-amber-400" />
+                <div className="w-20 sm:w-28 h-0.5 bg-gradient-to-l from-transparent via-gold to-amber-500" />
               </div>
 
               {/* Rotating Luxury Medallion */}
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                className="relative grid size-32 sm:size-36 place-items-center rounded-full border border-gold/60 bg-[radial-gradient(circle,#ffffff_0%,#faf4eb_60%,var(--midnight)_100%)] gold-glow"
+                className="relative grid size-32 sm:size-36 place-items-center rounded-full border border-gold/50 bg-gradient-to-br from-amber-50 via-white to-amber-100 shadow-[0_4px_24px_rgba(212,175,55,0.25)]"
               >
                 <img
                   src={rakhiImg}
                   alt="Rakshabandhan Medallion"
-                  className="size-24 sm:size-28 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.6)]"
+                  className="size-24 sm:size-28 object-contain drop-shadow-[0_4px_12px_rgba(212,175,55,0.5)]"
                 />
               </motion.div>
             </motion.div>
@@ -105,7 +105,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
                 initial={{ opacity: 0, y: 14, letterSpacing: "0.18em" }}
                 animate={{ opacity: 1, y: 0, letterSpacing: "0.08em" }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-                className="font-serif text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 sm:text-4xl drop-shadow-[0_2px_14px_rgba(212,175,55,0.4)]"
+                className="font-serif text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-800 via-amber-600 to-yellow-700 sm:text-4xl drop-shadow-[0_1px_3px_rgba(212,175,55,0.2)]"
               >
                 Happy Rakshabandhan
               </motion.h1>
@@ -114,7 +114,7 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-                className="text-xs sm:text-sm uppercase tracking-[0.24em] font-sans font-semibold text-gold dark:text-amber-200 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]"
+                className="text-xs sm:text-sm uppercase tracking-[0.24em] font-sans font-semibold text-amber-900/90"
               >
                 A celebration of the bond that lasts forever
               </motion.p>
@@ -128,15 +128,15 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
               className="flex flex-col items-center space-y-3 pt-2"
             >
               {/* Golden Straight Progress Bar Container */}
-              <div className="w-64 sm:w-80 h-2 rounded-full bg-white/20 dark:bg-white/10 overflow-hidden relative border border-gold/40 shadow-[0_0_12px_rgba(212,175,55,0.3)]">
+              <div className="w-64 sm:w-80 h-2 rounded-full bg-amber-100/90 overflow-hidden relative border border-gold/40 shadow-inner">
                 <motion.div
                   style={{ width: `${progress}%` }}
-                  className="h-full bg-gradient-to-r from-[#B38728] via-[#FFE680] to-[#D4AF37] rounded-full transition-all duration-75 ease-out shadow-[0_0_10px_#FFE680]"
+                  className="h-full bg-gradient-to-r from-[#B38728] via-[#D4AF37] to-[#8A6B0E] rounded-full transition-all duration-75 ease-out shadow-[0_0_8px_rgba(212,175,55,0.4)]"
                 />
               </div>
 
               {/* Progress Percentage Number */}
-              <div className="text-xs font-mono font-bold tracking-widest text-gold dark:text-amber-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+              <div className="text-xs font-mono font-bold tracking-widest text-amber-950">
                 {progress}%
               </div>
             </motion.div>
