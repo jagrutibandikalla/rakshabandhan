@@ -10,231 +10,227 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Smooth cinematic progress over ~2.1 seconds
-    const duration = 2100;
-    const startTime = performance.now();
-    let frameId: number;
+    // Smooth progress 0% -> 100% over ~3.8 seconds
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            setLoading(false);
+            if (onComplete) onComplete();
+          }, 500);
+          return 100;
+        }
+        const increment = Math.floor(Math.random() * 3) + 2;
+        return Math.min(prev + increment, 100);
+      });
+    }, 80);
 
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const pct = Math.min(100, (elapsed / duration) * 100);
-
-      // Smooth organic easing
-      const eased = 1 - Math.pow(1 - pct / 100, 2);
-      const currentProgress = Math.min(100, eased * 100);
-
-      setProgress(currentProgress);
-
-      if (elapsed < duration) {
-        frameId = requestAnimationFrame(animate);
-      } else {
-        setProgress(100);
-        setTimeout(() => {
-          setLoading(false);
-          if (onComplete) onComplete();
-        }, 350);
-      }
-    };
-
-    frameId = requestAnimationFrame(animate);
-
-    return () => {
-      if (frameId) cancelAnimationFrame(frameId);
-    };
+    return () => clearInterval(interval);
   }, [onComplete]);
 
-  // Subtle floating light dust particles
-  const particles = [
-    { top: "18%", left: "16%", size: "w-1 h-1", delay: 0, duration: 4 },
-    { top: "24%", left: "82%", size: "w-1.5 h-1.5", delay: 0.8, duration: 5 },
-    { top: "68%", left: "18%", size: "w-1 h-1", delay: 0.4, duration: 4.5 },
-    { top: "72%", left: "78%", size: "w-1.5 h-1.5", delay: 1.4, duration: 5.8 },
-    { top: "42%", left: "12%", size: "w-1 h-1", delay: 1.8, duration: 5.2 },
-    { top: "48%", left: "86%", size: "w-1.5 h-1.5", delay: 0.6, duration: 4.2 },
-    { top: "82%", left: "48%", size: "w-1 h-1", delay: 1.1, duration: 4.8 },
-  ];
+  // SVG Circular Progress Calculations
+  const radius = 92;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
     <AnimatePresence>
       {loading && (
         <motion.div
-          key="luxury-cinematic-preloader"
+          key="luxury-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, filter: "blur(12px)", scale: 1.025 }}
-          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#07020E] select-none text-ivory pointer-events-auto"
+          exit={{ opacity: 0, filter: "blur(6px)", scale: 1.03 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#ffffff_0%,#fdfbf7_50%,#f6f0e6_100%)] font-sans text-foreground selection:bg-gold selection:text-white"
         >
-          {/* 1. Deep Ambient Radial Atmosphere & Golden Aura */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] sm:size-[750px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.13)_0%,rgba(128,0,32,0.06)_45%,transparent_70%)] blur-[100px] pointer-events-none" />
+          {/* 1. Ambient Warm Gold & Ruby Radial Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[650px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.14)_0%,rgba(128,0,32,0.08)_50%,transparent_70%)] blur-[120px] pointer-events-none" />
 
-          {/* Subtle rotating ambient light rays */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[480px] sm:size-[600px] pointer-events-none opacity-20"
-          >
-            <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,230,128,0.15)_0%,transparent_65%)]" />
-          </motion.div>
-
-          {/* 2. Floating Golden Dust Particles */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-50">
-            {particles.map((p, idx) => (
-              <motion.div
-                key={idx}
-                style={{ top: p.top, left: p.left }}
-                animate={{
-                  y: [-12, 12, -12],
-                  x: [-6, 6, -6],
-                  opacity: [0.2, 0.75, 0.2],
-                }}
-                transition={{
-                  duration: p.duration,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: p.delay,
-                }}
-                className={`absolute ${p.size} rounded-full bg-[#FFE680] shadow-[0_0_8px_#D4AF37]`}
-              />
-            ))}
+          {/* 2. Traditional Mandala Watermark Pattern */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07]">
+            <svg viewBox="0 0 500 500" className="size-[800px] text-gold">
+              <g stroke="currentColor" strokeWidth="1" fill="none">
+                <circle cx="250" cy="250" r="230" strokeDasharray="4 4" />
+                <circle cx="250" cy="250" r="180" />
+                <circle cx="250" cy="250" r="130" strokeDasharray="6 6" />
+                {Array.from({ length: 16 }).map((_, i) => (
+                  <line
+                    key={i}
+                    x1="250"
+                    y1="250"
+                    x2={250 + 230 * Math.cos((i * Math.PI) / 8)}
+                    y2={250 + 230 * Math.sin((i * Math.PI) / 8)}
+                  />
+                ))}
+              </g>
+            </svg>
           </div>
 
-          {/* Main Content Area */}
-          <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-lg w-full space-y-9">
-            {/* 3. Central Rakhi Piece Revealed Gradually */}
+          {/* 3. Floating Golden Dust Particles */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-60">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, filter: "blur(8px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex items-center justify-center"
-            >
-              {/* Soft Light Bloom behind Rakhi */}
-              <div className="absolute size-44 sm:size-52 rounded-full bg-[radial-gradient(circle,rgba(255,230,128,0.22)_0%,rgba(212,175,55,0.08)_50%,transparent_75%)] blur-2xl pointer-events-none" />
+              animate={{ y: [-10, -50, -10], opacity: [0.3, 0.8, 0.3] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-1/3 left-1/4 size-1.5 rounded-full bg-gold/70 shadow-[0_0_8px_#D4AF37]"
+            />
+            <motion.div
+              animate={{ y: [0, -40, 0], opacity: [0.2, 0.7, 0.2] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute top-2/3 right-1/4 size-2 rounded-full bg-amber-300/80 shadow-[0_0_10px_#FFE680]"
+            />
+            <motion.div
+              animate={{ y: [-20, -60, -20], opacity: [0.4, 0.9, 0.4] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+              className="absolute bottom-1/3 left-1/3 size-1 rounded-full bg-gold/90 shadow-[0_0_6px_#D4AF37]"
+            />
+          </div>
 
-              {/* Left Fine Golden Thread */}
-              <div className="absolute -left-28 sm:-left-36 md:-left-44 top-1/2 -translate-y-1/2 flex items-center gap-1.5 opacity-80 pointer-events-none">
-                <div className="w-20 sm:w-28 md:w-36 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37] to-[#FFE680]" />
-                <div className="size-1.5 rounded-full bg-[#FFE680] shadow-[0_0_6px_#D4AF37]" />
-                <div className="size-2.5 rounded-full bg-[#800020] border border-[#D4AF37]/80" />
-              </div>
+          {/* Main Central Luxury Invitation Container */}
+          <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-lg w-full space-y-9">
+            {/* 4. Central Rakhi Visual & Circular Golden Progress Ring */}
+            <div className="relative flex items-center justify-center">
+              {/* Outer Circular Golden Progress Ring (0% -> 100%) */}
+              <svg className="size-56 sm:size-64 -rotate-90 transform drop-shadow-[0_0_15px_rgba(212,175,55,0.25)]">
+                {/* Track Ring */}
+                <circle
+                  cx="50%"
+                  cy="50%"
+                  r={radius}
+                  fill="none"
+                  stroke="#EAE5D9"
+                  strokeWidth="2"
+                />
+                {/* Active Gold Progress Stroke */}
+                <motion.circle
+                  cx="50%"
+                  cy="50%"
+                  r={radius}
+                  fill="none"
+                  stroke="url(#progressGoldGrad)"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={strokeDashoffset}
+                  transition={{ ease: "easeInOut", duration: 0.15 }}
+                />
+                <defs>
+                  <linearGradient id="progressGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FFE680" />
+                    <stop offset="50%" stopColor="#D4AF37" />
+                    <stop offset="100%" stopColor="#B38728" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-              {/* Right Fine Golden Thread */}
-              <div className="absolute -right-28 sm:-right-36 md:-right-44 top-1/2 -translate-y-1/2 flex items-center gap-1.5 opacity-80 pointer-events-none">
-                <div className="size-2.5 rounded-full bg-[#800020] border border-[#D4AF37]/80" />
-                <div className="size-1.5 rounded-full bg-[#FFE680] shadow-[0_0_6px_#D4AF37]" />
-                <div className="w-20 sm:w-28 md:w-36 h-[1.5px] bg-gradient-to-l from-transparent via-[#D4AF37] to-[#FFE680]" />
-              </div>
+              {/* Rakhi Centerpiece Graphic (Reveals Softly) */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                className="absolute flex items-center justify-center"
+              >
+                {/* Threads extending outward */}
+                <div className="absolute -left-28 sm:-left-36 top-1/2 -translate-y-1/2 flex items-center gap-1.5 opacity-85 pointer-events-none">
+                  <div className="w-20 sm:w-28 h-0.5 bg-gradient-to-r from-transparent via-gold to-amber-400" />
+                  <div className="size-2 rounded-full bg-gold shadow-[0_0_6px_#D4AF37]" />
+                  <div className="size-3 rounded-full bg-[#990026] border border-gold" />
+                </div>
 
-              {/* Refined Luxury Rakhi Emblem Visual */}
-              <div className="relative size-36 sm:size-44 flex items-center justify-center">
+                <div className="absolute -right-28 sm:-right-36 top-1/2 -translate-y-1/2 flex items-center gap-1.5 opacity-85 pointer-events-none">
+                  <div className="size-3 rounded-full bg-[#990026] border border-gold" />
+                  <div className="size-2 rounded-full bg-gold shadow-[0_0_6px_#D4AF37]" />
+                  <div className="w-20 sm:w-28 h-0.5 bg-gradient-to-l from-transparent via-gold to-amber-400" />
+                </div>
+
+                {/* Detailed Luxury Rakhi Medallion SVG */}
                 <motion.svg
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
+                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
                   viewBox="0 0 200 200"
-                  className="size-full drop-shadow-[0_0_22px_rgba(212,175,55,0.4)]"
+                  className="size-36 sm:size-40 drop-shadow-[0_0_25px_rgba(212,175,55,0.45)]"
                 >
                   <defs>
-                    <radialGradient id="luxGoldGrad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#FFF7D6" />
-                      <stop offset="45%" stopColor="#E6CA65" />
-                      <stop offset="80%" stopColor="#B38728" />
-                      <stop offset="100%" stopColor="#664D12" />
+                    <radialGradient id="luxGold" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#FFF5C2" />
+                      <stop offset="50%" stopColor="#D4AF37" />
+                      <stop offset="100%" stopColor="#8A6B0E" />
                     </radialGradient>
-                    <radialGradient id="luxRubyGrad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#A61C3C" />
-                      <stop offset="65%" stopColor="#660018" />
-                      <stop offset="100%" stopColor="#3B000E" />
-                    </radialGradient>
-                    <radialGradient id="pearlShine" cx="35%" cy="35%" r="65%">
-                      <stop offset="0%" stopColor="#FFFFFF" />
-                      <stop offset="40%" stopColor="#FFF5D6" />
-                      <stop offset="100%" stopColor="#D4AF37" />
+                    <radialGradient id="luxRuby" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#FF4D79" />
+                      <stop offset="60%" stopColor="#800020" />
+                      <stop offset="100%" stopColor="#4A0013" />
                     </radialGradient>
                   </defs>
 
-                  {/* 16 Refined Outer Filigree Petals */}
-                  <g stroke="#8A6B0E" strokeWidth="0.8">
+                  {/* 16 Outer Gold Filigree Petals */}
+                  <g stroke="#66500B" strokeWidth="1.2">
                     {Array.from({ length: 16 }).map((_, i) => (
                       <path
                         key={i}
-                        d="M100,12 C105,32 112,46 122,54 C112,62 105,76 100,96 C95,76 88,62 78,54 C88,46 95,32 100,12 Z"
-                        fill="url(#luxGoldGrad)"
+                        d="M100,10 C104,35 110,48 120,55 C110,62 104,75 100,100 C96,75 90,62 80,55 C90,48 96,35 100,10 Z"
+                        fill="url(#luxGold)"
                         transform={`rotate(${i * 22.5} 100 100)`}
                       />
                     ))}
                   </g>
 
-                  {/* Outer Beaded Pearl Accents */}
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <circle
-                      key={`bead-${i}`}
-                      cx={100 + 64 * Math.cos((i * Math.PI) / 6)}
-                      cy={100 + 64 * Math.sin((i * Math.PI) / 6)}
-                      r="3"
-                      fill="url(#pearlShine)"
-                      stroke="#8A6B0E"
-                      strokeWidth="0.5"
-                    />
-                  ))}
+                  {/* Outer Gold Rope Circle */}
+                  <circle cx="100" cy="100" r="54" fill="url(#luxGold)" stroke="#4A3B07" strokeWidth="1.5" />
 
-                  {/* Gold Outer Ring */}
-                  <circle cx="100" cy="100" r="54" fill="url(#luxGoldGrad)" stroke="#4A380A" strokeWidth="1.2" />
+                  {/* Deep Ruby Medallion */}
+                  <circle cx="100" cy="100" r="42" fill="url(#luxRuby)" stroke="#FFE680" strokeWidth="2" />
 
-                  {/* Deep Ruby Velvet Core */}
-                  <circle cx="100" cy="100" r="42" fill="url(#luxRubyGrad)" stroke="#FFE680" strokeWidth="1.5" />
-
-                  {/* Golden Dotted Inner Star Mandala */}
+                  {/* Golden Dotted Inner Ring */}
                   <circle
                     cx="100"
                     cy="100"
                     r="28"
                     fill="none"
-                    stroke="#FFE680"
-                    strokeWidth="1.2"
-                    strokeDasharray="3 3"
+                    stroke="url(#luxGold)"
+                    strokeWidth="2"
+                    strokeDasharray="4 2"
                   />
 
-                  {/* Inner Ruby Gem Setting */}
-                  <circle cx="100" cy="100" r="16" fill="url(#luxRubyGrad)" stroke="#FFE680" strokeWidth="1.2" />
+                  {/* Center Gem Plate */}
+                  <circle cx="100" cy="100" r="16" fill="url(#luxRuby)" stroke="#FFE680" strokeWidth="1.5" />
 
-                  {/* Center Gleaming Pearl */}
-                  <circle cx="100" cy="100" r="7.5" fill="url(#pearlShine)" />
-                  <circle cx="98" cy="98" r="2" fill="#FFFFFF" opacity="0.9" />
+                  {/* Center Sparkling Gold Pearl */}
+                  <circle cx="100" cy="100" r="7" fill="#FFF5C2" />
+                  <circle cx="98" cy="98" r="2.5" fill="#FFFFFF" />
                 </motion.svg>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
 
-            {/* 4. Luxury Typography Section */}
-            <div className="space-y-2.5 pt-1">
+            {/* 5. Luxury Typography: Title & Subtitle */}
+            <div className="space-y-3 pt-1">
               <motion.h1
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                className="font-display text-2xl sm:text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-[#FFF8DC] via-[#E6CA65] to-[#D4AF37] font-normal tracking-wide drop-shadow-[0_2px_12px_rgba(212,175,55,0.2)]"
+                initial={{ opacity: 0, y: 14, letterSpacing: "0.18em" }}
+                animate={{ opacity: 1, y: 0, letterSpacing: "0.08em" }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
+                className="font-serif text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 sm:text-4xl drop-shadow-[0_2px_12px_rgba(212,175,55,0.25)]"
               >
-                A Little Celebration of Our Bond
+                Happy Rakshabandhan
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-                className="font-sans text-[11px] sm:text-xs tracking-[0.24em] uppercase text-champagne/75 font-light"
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.9 }}
+                className="text-[0.7rem] uppercase tracking-[0.24em] font-sans font-medium text-champagne/80 sm:text-xs"
               >
-                Made with love, just for you.
+                A celebration of the bond that lasts forever
               </motion.p>
             </div>
 
-            {/* 5. Minimal Thin Elegant Horizontal Progress Line */}
+            {/* 6. Subtle Progress Percentage Counter */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="w-48 sm:w-56 h-[1.5px] bg-white/10 rounded-full overflow-hidden relative shadow-[0_0_8px_rgba(0,0,0,0.5)] mt-3"
+              transition={{ duration: 0.8, delay: 1.1 }}
+              className="text-[11px] font-mono tracking-widest text-gold/70"
             >
-              <div
-                style={{ width: `${progress}%` }}
-                className="h-full bg-gradient-to-r from-[#B38728] via-[#FFE680] to-[#D4AF37] rounded-full transition-all duration-75 ease-out shadow-[0_0_8px_#FFE680]"
-              />
+              {progress}%
             </motion.div>
           </div>
         </motion.div>
@@ -242,4 +238,3 @@ export function PreloaderScreen({ onComplete }: PreloaderScreenProps) {
     </AnimatePresence>
   );
 }
-

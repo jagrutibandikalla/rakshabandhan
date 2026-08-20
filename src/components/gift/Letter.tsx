@@ -98,11 +98,11 @@ export function LetterSection() {
               onClick={() => setOpen(true)}
               exit={{ opacity: 0, scale: 1.1, filter: "blur(14px)" }}
               whileHover={{ y: -8, rotate: -1 }}
-              className="relative h-56 w-full max-w-md rounded-xl border border-gold/40 bg-[linear-gradient(150deg,var(--burgundy),var(--wine))] lux-shadow"
+              className="relative h-56 w-full max-w-md rounded-xl border border-gold/40 bg-[linear-gradient(150deg,#ffffff,#fdf8f4)] lux-shadow shadow-lg"
               aria-label="Open the letter"
             >
-              <span className="absolute inset-x-0 top-0 h-1/2 origin-top border-b border-gold/40 bg-[linear-gradient(160deg,oklch(0.34_0.1_14),var(--burgundy))] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-              <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] font-display text-xl text-primary-foreground gold-glow">
+              <span className="absolute inset-x-0 top-0 h-1/2 origin-top border-b border-gold/40 bg-[linear-gradient(160deg,#faf4eb,#f4eae0)] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+              <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] font-display text-xl text-white gold-glow">
                 ✉
               </span>
               <span className="absolute inset-x-0 bottom-6 text-[0.6rem] uppercase tracking-[0.3em] text-champagne/70">
@@ -115,9 +115,9 @@ export function LetterSection() {
               initial={{ opacity: 0, rotateX: -70, y: 40 }}
               animate={{ opacity: 1, rotateX: 0, y: 0 }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-3xl rounded-2xl border border-gold/30 bg-[linear-gradient(180deg,oklch(0.95_0.02_88),oklch(0.9_0.03_86))] p-8 text-[oklch(0.26_0.06_20)] lux-shadow sm:p-14"
+              className="w-full max-w-3xl rounded-2xl border border-gold/40 bg-[linear-gradient(180deg,#ffffff,#faf5ee)] p-8 text-[oklch(0.24_0.04_25)] lux-shadow sm:p-14 shadow-xl"
             >
-              <p className="font-hand text-4xl sm:text-5xl text-[oklch(0.32_0.12_18)]">
+              <p className="font-hand text-4xl sm:text-5xl text-[oklch(0.28_0.12_25)]">
                 Dear {story.brotherName || "Anna"},
               </p>
               <EditableText
@@ -131,7 +131,7 @@ export function LetterSection() {
                 className="mt-6 text-pretty font-hand text-2xl leading-relaxed sm:text-3xl"
               />
               <div className="mt-12 text-right">
-                <p className="font-hand text-3xl font-bold text-[oklch(0.28_0.12_18)] sm:text-4xl">
+                <p className="font-hand text-3xl font-bold text-[oklch(0.28_0.12_25)] sm:text-4xl">
                   From Your {story.sisterSignatureName || "Annoying Chelli"}
                 </p>
               </div>
@@ -180,7 +180,7 @@ export function LoveCardsSection() {
                 <span className="glass-panel absolute inset-0 grid place-items-center rounded-xl p-6 text-center [backface-visibility:hidden]">
                   <span className="font-display text-2xl text-champagne">{card.front}</span>
                 </span>
-                <span className="absolute inset-0 grid place-items-center rounded-xl border border-gold/40 bg-[linear-gradient(150deg,var(--burgundy),var(--wine))] p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                <span className="absolute inset-0 grid place-items-center rounded-xl border border-gold/40 bg-[linear-gradient(150deg,#ffffff,#faf4eb)] p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)] shadow-md">
                   <span className="font-hand text-2xl text-gold">{card.back}</span>
                 </span>
               </motion.div>

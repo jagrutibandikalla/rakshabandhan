@@ -37,7 +37,7 @@ export function UsSection() {
             height={1600}
             className="h-[420px] w-full object-cover sm:h-[560px]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.16_0.03_20/0.5),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(255,255,255,0.4),transparent_60%)]" />
         </Reveal>
 
         <div>
@@ -165,7 +165,7 @@ export function HardTimesSection() {
               height={1008}
               className="absolute inset-0 size-full object-cover"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.14_0.03_20/0.45),transparent_60%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(255,255,255,0.4),transparent_60%)] pointer-events-none" />
           </div>
           <div className="px-5 py-24 sm:px-12 lg:py-40">
             <Eyebrow>When the noise stops</Eyebrow>

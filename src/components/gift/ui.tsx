@@ -172,7 +172,7 @@ export function Section({
     wine: "bg-[linear-gradient(180deg,var(--midnight),var(--wine)_50%,var(--midnight))]",
     deep: "bg-[radial-gradient(120%_90%_at_50%_0%,var(--wine),var(--midnight)_65%)]",
     ivory:
-      "bg-[linear-gradient(180deg,var(--midnight),oklch(0.28_0.08_16)_50%,var(--midnight))]",
+      "bg-[linear-gradient(180deg,var(--midnight),oklch(0.96_0.02_85)_50%,var(--midnight))]",
   };
   return (
     <section
@@ -209,9 +209,9 @@ export function GoldButton({
       whileTap={{ scale: 0.98 }}
       transition={{ type: "spring", stiffness: 320, damping: 22 }}
       className={cn(
-        "group relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] transition-colors sm:text-xs",
+        "group relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] transition-colors sm:text-xs shadow-md",
         variant === "solid"
-          ? "bg-[image:var(--gradient-gold)] text-primary-foreground gold-glow"
+          ? "bg-[image:var(--gradient-gold)] text-white gold-glow"
           : "border border-gold/45 text-champagne hover:border-gold hover:bg-gold/10",
         className,
       )}
@@ -252,7 +252,7 @@ export function EditableText({
     );
   }
   const shared =
-    "w-full rounded-md border border-gold/40 bg-midnight/60 px-3 py-2 outline-none focus:border-gold";
+    "w-full rounded-md border border-gold/40 bg-white/90 px-3 py-2 text-foreground outline-none focus:border-gold shadow-sm";
   return multiline ? (
     <textarea
       value={value}

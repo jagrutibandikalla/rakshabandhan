@@ -32,13 +32,13 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-96 rounded-full bg-gold/10 blur-[120px] pointer-events-none" />
 
-      <div className="relative w-full max-w-md rounded-3xl border border-gold/30 bg-midnight/90 p-8 shadow-2xl backdrop-blur-xl space-y-6">
+      <div className="relative w-full max-w-md rounded-3xl border border-gold/30 bg-white/95 p-8 shadow-2xl backdrop-blur-xl space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-gold to-amber-600 text-midnight shadow-lg shadow-gold/25">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-gold to-amber-600 text-white shadow-lg shadow-gold/25">
             <Lock className="size-7" />
           </div>
-          <h1 className="font-serif text-2xl font-bold text-ivory tracking-wide">Admin Portal</h1>
+          <h1 className="font-serif text-2xl font-bold text-foreground tracking-wide">Admin Portal</h1>
           <p className="text-xs text-gold/80 font-sans">
             Rakhi CMS Management Panel
           </p>

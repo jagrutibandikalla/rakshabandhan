@@ -69,7 +69,7 @@ function MemoryDialog({
   };
 
   const field =
-    "w-full rounded-lg border border-gold/30 bg-midnight/70 px-4 py-3 text-sm text-ivory outline-none transition-colors focus:border-gold";
+    "w-full rounded-lg border border-gold/30 bg-white/90 px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-gold shadow-sm";
 
   return (
     <AnimatePresence>
@@ -78,7 +78,7 @@ function MemoryDialog({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] grid place-items-center bg-midnight/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] grid place-items-center bg-black/40 p-4 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -119,7 +119,7 @@ function MemoryDialog({
                 onChange={(e) => setForm({ ...form, chapter: e.target.value })}
               >
                 {CHAPTERS.map((c) => (
-                  <option key={c} value={c} className="bg-midnight">
+                  <option key={c} value={c} className="bg-white text-foreground">
                     {c}
                   </option>
                 ))}
@@ -299,7 +299,7 @@ export function JourneySection() {
                               </p>
                             )}
                             {m.mediaUrl && m.mediaType === "image" && (
-                              <div className="mt-4 flex w-full items-center justify-center overflow-hidden rounded-xl border border-gold/20 bg-midnight/70 p-1.5 shadow-md">
+                              <div className="mt-4 flex w-full items-center justify-center overflow-hidden rounded-xl border border-gold/20 bg-white/80 p-1.5 shadow-md">
                                 <img
                                   src={m.mediaUrl}
                                   alt={m.title}
@@ -309,7 +309,7 @@ export function JourneySection() {
                               </div>
                             )}
                             {m.mediaUrl && m.mediaType === "video" && (
-                              <div className="mt-4 flex w-full items-center justify-center overflow-hidden rounded-xl border border-gold/20 bg-midnight/70 p-1.5 shadow-md">
+                              <div className="mt-4 flex w-full items-center justify-center overflow-hidden rounded-xl border border-gold/20 bg-white/80 p-1.5 shadow-md">
                                 <video
                                   src={m.mediaUrl}
                                   controls
@@ -345,7 +345,7 @@ export function JourneySection() {
                 <motion.button
                   onClick={() => setLightbox(i)}
                   whileHover={{ y: -4 }}
-                  className="group relative block w-full overflow-hidden rounded-xl border border-gold/20 bg-midnight/90 p-0.5 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/15"
+                  className="group relative block w-full overflow-hidden rounded-xl border border-gold/20 bg-white/90 p-0.5 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/15"
                 >
                   {m.mediaType === "video" ? (
                     <video
@@ -361,7 +361,7 @@ export function JourneySection() {
                       className="w-full h-auto rounded-lg block transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   )}
-                  <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,oklch(0.14_0.03_20/0.95),transparent_85%)] p-3 text-left">
+                  <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(255,255,255,0.95),transparent_85%)] p-3 text-left">
                     <span className="block font-display text-lg text-champagne leading-tight">{m.title}</span>
                     {m.date && (
                       <span className="mt-0.5 block text-[0.55rem] uppercase tracking-[0.2em] text-gold/80">
@@ -385,7 +385,7 @@ export function JourneySection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-midnight/95 p-4 backdrop-blur-lg"
+            className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-black/75 p-4 backdrop-blur-lg"
             onClick={() => setLightbox(null)}
           >
             <button
@@ -405,7 +405,7 @@ export function JourneySection() {
               {active.mediaType === "video" ? (
                 <video src={active.mediaUrl} controls className="max-h-[75svh] w-full rounded-xl object-contain" />
               ) : (
-                <div className="flex items-center justify-center max-h-[75svh] overflow-hidden rounded-xl bg-midnight/80 p-2 border border-gold/30">
+                <div className="flex items-center justify-center max-h-[75svh] overflow-hidden rounded-xl bg-white/90 p-2 border border-gold/30">
                   <img
                     src={active.mediaUrl}
                     alt={active.title}

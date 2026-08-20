@@ -45,39 +45,39 @@
 :root {
   --radius: 0.5rem;
 
-  --midnight: oklch(0.16 0.03 20);
-  --wine: oklch(0.24 0.09 15);
-  --burgundy: oklch(0.31 0.12 12);
-  --crimson: oklch(0.45 0.18 18);
-  --gold: oklch(0.79 0.13 84);
-  --gold-soft: oklch(0.88 0.08 88);
-  --champagne: oklch(0.93 0.04 88);
-  --ivory: oklch(0.96 0.015 85);
+  --midnight: oklch(0.985 0.006 85);
+  --wine: oklch(0.96 0.015 25);
+  --burgundy: oklch(0.48 0.18 20);
+  --crimson: oklch(0.52 0.22 22);
+  --gold: oklch(0.65 0.16 75);
+  --gold-soft: oklch(0.78 0.12 80);
+  --champagne: oklch(0.18 0.04 25);
+  --ivory: oklch(0.24 0.03 25);
 
-  --background: var(--midnight);
-  --foreground: var(--ivory);
-  --card: oklch(0.21 0.05 18);
-  --card-foreground: var(--ivory);
-  --popover: oklch(0.19 0.045 18);
-  --popover-foreground: var(--ivory);
-  --primary: var(--gold);
-  --primary-foreground: oklch(0.18 0.04 20);
-  --secondary: oklch(0.26 0.07 15);
-  --secondary-foreground: var(--champagne);
-  --muted: oklch(0.26 0.05 18);
-  --muted-foreground: oklch(0.75 0.03 80);
-  --accent: var(--crimson);
-  --accent-foreground: var(--ivory);
+  --background: oklch(0.99 0.004 85);
+  --foreground: oklch(0.18 0.04 25);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 25);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 25);
+  --primary: oklch(0.65 0.16 75);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.015 85);
+  --secondary-foreground: oklch(0.18 0.04 25);
+  --muted: oklch(0.94 0.012 85);
+  --muted-foreground: oklch(0.45 0.04 25);
+  --accent: oklch(0.52 0.22 22);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: var(--ivory);
-  --border: oklch(0.79 0.13 84 / 22%);
-  --input: oklch(0.79 0.13 84 / 28%);
-  --ring: oklch(0.79 0.13 84 / 55%);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.65 0.16 75 / 25%);
+  --input: oklch(0.65 0.16 75 / 30%);
+  --ring: oklch(0.65 0.16 75 / 50%);
 
-  --gradient-royal: linear-gradient(160deg, var(--midnight) 0%, var(--wine) 55%, var(--midnight) 100%);
-  --gradient-gold: linear-gradient(100deg, oklch(0.72 0.11 70), var(--gold-soft) 45%, oklch(0.7 0.12 66));
-  --shadow-lux: 0 30px 90px -40px oklch(0 0 0 / 80%);
-  --shadow-glow: 0 0 60px -12px oklch(0.79 0.13 84 / 45%);
+  --gradient-royal: linear-gradient(160deg, #ffffff 0%, #faf6f0 55%, #f5eee6 100%);
+  --gradient-gold: linear-gradient(100deg, oklch(0.58 0.16 68), oklch(0.72 0.15 80) 45%, oklch(0.54 0.16 64));
+  --shadow-lux: 0 20px 60px -15px rgba(180, 140, 100, 0.15), 0 8px 24px -8px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 45px -8px oklch(0.65 0.16 75 / 35%);
 }
 
 @layer base {
@@ -106,7 +106,7 @@
   }
 
   ::selection {
-    background: oklch(0.79 0.13 84 / 30%);
+    background: oklch(0.65 0.16 75 / 25%);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -131,9 +131,9 @@
 }
 
 @utility glass-panel {
-  background: oklch(0.24 0.05 18 / 55%);
-  backdrop-filter: blur(18px);
-  border: 1px solid oklch(0.79 0.13 84 / 22%);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  border: 1px solid oklch(0.65 0.16 75 / 25%);
   box-shadow: var(--shadow-lux);
 }
 
@@ -142,7 +142,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    oklch(0.79 0.13 84 / 65%),
+    oklch(0.65 0.16 75 / 45%),
     transparent
   );
 }

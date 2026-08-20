@@ -36,7 +36,7 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled ? "backdrop-blur-xl bg-midnight/70 border-b border-gold/15" : "bg-transparent",
+          scrolled ? "backdrop-blur-xl bg-white/85 border-b border-gold/20 shadow-sm" : "bg-transparent",
         )}
       >
         <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
@@ -45,7 +45,7 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
             className="group flex items-center gap-2.5 transition-transform hover:scale-[1.03]"
             aria-label="Happy Rakshabandhan Logo"
           >
-            <div className="relative grid size-9 place-items-center rounded-full border border-gold/50 bg-[radial-gradient(circle,var(--burgundy),var(--midnight))] gold-glow">
+            <div className="relative grid size-9 place-items-center rounded-full border border-gold/50 bg-[radial-gradient(circle,#ffffff,var(--midnight))] gold-glow">
               <img
                 src={rakhiImg}
                 alt="Rakshabandhan Logo"
@@ -94,7 +94,7 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-midnight/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-[60] bg-white/95 backdrop-blur-xl md:hidden"
           >
             <div className="flex h-16 items-center justify-end px-5">
               <button
@@ -263,7 +263,7 @@ export function FloatingControls({
             "glass-panel flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] transition-all duration-300 shadow-xl",
             playing
               ? "border border-gold/50 bg-gold/15 text-gold shadow-gold/10 animate-pulse"
-              : "border border-ivory/20 bg-midnight/80 text-ivory/70 hover:text-ivory"
+              : "border border-gold/30 bg-white/90 text-foreground hover:text-gold shadow-md"
           )}
           title={playing ? "Music ON — Click to pause" : "Music OFF — Click to play"}
         >
