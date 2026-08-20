@@ -115,9 +115,9 @@ export function LetterSection() {
               initial={{ opacity: 0, rotateX: -70, y: 40 }}
               animate={{ opacity: 1, rotateX: 0, y: 0 }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-3xl rounded-2xl border border-gold/40 bg-[image:var(--letter-paper-bg)] p-8 text-foreground lux-shadow sm:p-14 shadow-xl"
+              className="w-full max-w-3xl rounded-2xl border border-gold/40 bg-[image:var(--letter-paper-bg)] p-8 text-[#221513] lux-shadow sm:p-14 shadow-xl"
             >
-              <p className="font-hand text-4xl sm:text-5xl text-gold">
+              <p className="font-hand text-4xl font-semibold text-[#801826] sm:text-5xl">
                 Dear {story.brotherName || "Anna"},
               </p>
               <EditableText
@@ -128,10 +128,10 @@ export function LetterSection() {
                     letterBody: v.replace(/^Dear\s+(Brother|Bhaiya|Anna|Sister)[,!]?\s*\n*/i, ""),
                   })
                 }
-                className="mt-6 text-pretty font-hand text-2xl leading-relaxed sm:text-3xl"
+                className="mt-6 text-pretty font-hand text-2xl leading-relaxed text-[#221513] sm:text-3xl"
               />
               <div className="mt-12 text-right">
-                <p className="font-hand text-3xl font-bold text-[oklch(0.28_0.12_25)] sm:text-4xl">
+                <p className="font-hand text-3xl font-bold text-[#801826] sm:text-4xl">
                   From Your {story.sisterSignatureName || "Annoying Chelli"}
                 </p>
               </div>
