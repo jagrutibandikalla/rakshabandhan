@@ -35,7 +35,7 @@ export function RakhiCeremony() {
       <div className="mt-16 grid items-center gap-14 lg:grid-cols-2">
         <Reveal className="relative mx-auto w-full max-w-lg">
           {/* Main Visual: Brother's Wrist with Physical Rakhi Wrapped Directly Around It */}
-          <div className="relative flex min-h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-3xl border border-gold/30 bg-[radial-gradient(ellipse_at_center,#ffffff,var(--midnight)_75%)] p-6 lux-shadow">
+          <div className="relative flex min-h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-3xl border border-gold/30 bg-[image:var(--wrist-bg)] p-6 lux-shadow">
             
             {/* Realistic Brother's Wrist Structure */}
             <div className="relative flex h-32 w-full max-w-xs items-center justify-center rounded-full bg-[linear-gradient(180deg,oklch(0.66_0.06_60),oklch(0.48_0.06_52))] shadow-[0_12px_36px_rgba(0,0,0,0.6),inset_0_2px_10px_rgba(255,255,255,0.2)] border border-gold/25">
@@ -294,7 +294,7 @@ function ResponseDialog({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] grid place-items-center bg-black/40 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] grid place-items-center bg-[image:var(--modal-overlay)] p-4 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -543,7 +543,7 @@ export function HugSection() {
         height={1008}
         className="absolute inset-0 size-full object-cover"
       />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7),rgba(250,246,240,0.92))]" />
+      <div className="absolute inset-0 bg-[image:var(--hero-overlay)]" />
       <GoldDust count={24} />
       <div className="relative z-10 mx-auto max-w-2xl">
         <SequenceLines

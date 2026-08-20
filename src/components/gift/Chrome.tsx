@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Music2, Pause, Sparkles } from "lucide-react";
+import { Menu, X, Music2, Pause, Sparkles, Sun, Moon, Volume2, VolumeX } from "lucide-react";
 import rakhiImg from "@/assets/rakhi.png";
 import { CustomizeModal } from "./CustomizeSection";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/lib/theme";
 
 const LINKS = [
   { id: "home", label: "Home" },
@@ -18,6 +19,7 @@ const LINKS = [
 export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -36,7 +38,7 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled ? "backdrop-blur-xl bg-white/85 border-b border-gold/20 shadow-sm" : "bg-transparent",
+          scrolled ? "backdrop-blur-xl bg-[image:var(--nav-scrolled-bg)] border-b border-gold/20 shadow-sm" : "bg-transparent",
         )}
       >
         <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
@@ -67,6 +69,16 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
                 </button>
               </li>
             ))}
+            <li>
+              <button
+                onClick={toggleTheme}
+                className="flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-[0.62rem] uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/20"
+                title={theme === "dark" ? "Switch to White Theme" : "Switch to Dark Theme"}
+              >
+                {theme === "dark" ? <Sun className="size-3 text-gold" /> : <Moon className="size-3 text-gold" />}
+                {theme === "dark" ? "White Theme" : "Dark Theme"}
+              </button>
+            </li>
             {onOpenCustomize && (
               <li>
                 <button
@@ -121,6 +133,15 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
                   </button>
                 </motion.li>
               ))}
+              <li>
+                <button
+                  onClick={toggleTheme}
+                  className="flex items-center gap-2 font-display text-4xl text-gold"
+                >
+                  {theme === "dark" ? <Sun className="size-6 text-gold" /> : <Moon className="size-6 text-gold" />}
+                  {theme === "dark" ? "White Theme" : "Dark Theme"}
+                </button>
+              </li>
               {onOpenCustomize && (
                 <motion.li
                   initial={{ opacity: 0, x: 24 }}
@@ -145,8 +166,6 @@ export function Navigation({ onOpenCustomize }: { onOpenCustomize?: () => void }
     </>
   );
 }
-
-import { Volume2, VolumeX } from "lucide-react";
 
 export function FloatingControls({
   customizeOpen,
@@ -231,6 +250,8 @@ export function FloatingControls({
     }
   };
 
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <>
       <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
@@ -248,6 +269,16 @@ export function FloatingControls({
           }}
         />
 
+        {/* Theme Toggle Button (Dark 🌙 / White ☀️ Switch) */}
+        <button
+          onClick={toggleTheme}
+          className="glass-panel flex items-center gap-2 rounded-full border border-gold/40 px-4.5 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-gold gold-glow transition-transform hover:scale-105 active:scale-95 shadow-xl"
+          title={theme === "dark" ? "Switch to White Theme" : "Switch to Dark Theme"}
+        >
+          {theme === "dark" ? <Sun className="size-3.5 text-gold" /> : <Moon className="size-3.5 text-gold" />}
+          <span>{theme === "dark" ? "☀️ White Theme" : "🌙 Dark Theme"}</span>
+        </button>
+
         {/* Customize Modal Toggle */}
         <button
           onClick={() => setIsOpen(true)}
@@ -263,7 +294,7 @@ export function FloatingControls({
             "glass-panel flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] transition-all duration-300 shadow-xl",
             playing
               ? "border border-gold/50 bg-gold/15 text-gold shadow-gold/10 animate-pulse"
-              : "border border-gold/30 bg-white/90 text-foreground hover:text-gold shadow-md"
+              : "border border-gold/30 text-champagne/80 hover:text-gold shadow-md"
           )}
           title={playing ? "Music ON — Click to pause" : "Music OFF — Click to play"}
         >
@@ -274,7 +305,7 @@ export function FloatingControls({
             </>
           ) : (
             <>
-              <VolumeX className="size-4 text-ivory/50" />
+              <VolumeX className="size-4 text-champagne/50" />
               <span>🔇 Music OFF</span>
             </>
           )}

@@ -33,7 +33,7 @@ export function Hero() {
         transition={{ duration: 14, ease: "easeOut" }}
         className="absolute inset-0 size-full object-cover"
       />
-      <div className="absolute inset-0 bg-[radial-gradient(105%_75%_at_50%_45%,rgba(255,255,255,0.45),rgba(255,255,255,0.75)_55%,rgba(250,246,240,0.96))]" />
+      <div className="absolute inset-0 bg-[image:var(--hero-overlay)]" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-[linear-gradient(to_top,var(--midnight),transparent)]" />
       <GoldDust count={30} />
 
@@ -157,7 +157,7 @@ export function GiftReveal() {
                     height={1008}
                     className="h-full w-full rounded-xl object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(255,255,255,0.95),transparent)] p-6">
+                  <div className="absolute inset-x-0 bottom-0 bg-[image:var(--sweets-overlay)] p-6">
                     <Eyebrow>Served with love</Eyebrow>
                     <p className="mt-2 font-display text-2xl text-champagne">
                       Kaju Katli · Motichoor Laddu · Rasgulla · Dry Fruits
@@ -169,7 +169,7 @@ export function GiftReveal() {
                   <motion.div
                     animate={{ y: [0, -12, 0] }}
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                    className="mx-auto grid size-36 place-items-center rounded-full border border-gold/50 bg-[radial-gradient(circle,#ffffff,var(--midnight))] gold-glow lg:mx-0"
+                    className="mx-auto grid size-36 place-items-center rounded-full border border-gold/50 bg-[image:var(--sweets-rakhi-bg)] gold-glow lg:mx-0"
                   >
                     <img
                       src={rakhiImg}

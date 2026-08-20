@@ -98,11 +98,11 @@ export function LetterSection() {
               onClick={() => setOpen(true)}
               exit={{ opacity: 0, scale: 1.1, filter: "blur(14px)" }}
               whileHover={{ y: -8, rotate: -1 }}
-              className="relative h-56 w-full max-w-md rounded-xl border border-gold/40 bg-[linear-gradient(150deg,#ffffff,#fdf8f4)] lux-shadow shadow-lg"
+              className="relative h-56 w-full max-w-md rounded-xl border border-gold/40 bg-[image:var(--letter-envelope-bg)] lux-shadow shadow-lg"
               aria-label="Open the letter"
             >
-              <span className="absolute inset-x-0 top-0 h-1/2 origin-top border-b border-gold/40 bg-[linear-gradient(160deg,#faf4eb,#f4eae0)] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-              <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] font-display text-xl text-white gold-glow">
+              <span className="absolute inset-x-0 top-0 h-1/2 origin-top border-b border-gold/40 bg-[image:var(--letter-envelope-top)] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+              <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[image:var(--gradient-gold)] font-display text-xl text-primary-foreground gold-glow">
                 ✉
               </span>
               <span className="absolute inset-x-0 bottom-6 text-[0.6rem] uppercase tracking-[0.3em] text-champagne/70">
@@ -115,9 +115,9 @@ export function LetterSection() {
               initial={{ opacity: 0, rotateX: -70, y: 40 }}
               animate={{ opacity: 1, rotateX: 0, y: 0 }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-3xl rounded-2xl border border-gold/40 bg-[linear-gradient(180deg,#ffffff,#faf5ee)] p-8 text-[oklch(0.24_0.04_25)] lux-shadow sm:p-14 shadow-xl"
+              className="w-full max-w-3xl rounded-2xl border border-gold/40 bg-[image:var(--letter-paper-bg)] p-8 text-foreground lux-shadow sm:p-14 shadow-xl"
             >
-              <p className="font-hand text-4xl sm:text-5xl text-[oklch(0.28_0.12_25)]">
+              <p className="font-hand text-4xl sm:text-5xl text-gold">
                 Dear {story.brotherName || "Anna"},
               </p>
               <EditableText

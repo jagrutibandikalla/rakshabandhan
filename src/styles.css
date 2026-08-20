@@ -42,9 +42,60 @@
   --font-hand: "Dancing Script", cursive;
 }
 
-:root {
+:root,
+html.dark {
   --radius: 0.5rem;
 
+  --midnight: oklch(0.16 0.03 20);
+  --wine: oklch(0.24 0.09 15);
+  --burgundy: oklch(0.31 0.12 12);
+  --crimson: oklch(0.45 0.18 18);
+  --gold: oklch(0.79 0.13 84);
+  --gold-soft: oklch(0.88 0.08 88);
+  --champagne: oklch(0.93 0.04 88);
+  --ivory: oklch(0.96 0.015 85);
+
+  --background: var(--midnight);
+  --foreground: var(--ivory);
+  --card: oklch(0.21 0.05 18);
+  --card-foreground: var(--ivory);
+  --popover: oklch(0.19 0.045 18);
+  --popover-foreground: var(--ivory);
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.18 0.04 20);
+  --secondary: oklch(0.26 0.07 15);
+  --secondary-foreground: var(--champagne);
+  --muted: oklch(0.26 0.05 18);
+  --muted-foreground: oklch(0.75 0.03 80);
+  --accent: var(--crimson);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.79 0.13 84 / 22%);
+  --input: oklch(0.79 0.13 84 / 28%);
+  --ring: oklch(0.79 0.13 84 / 55%);
+
+  --gradient-royal: linear-gradient(160deg, var(--midnight) 0%, var(--wine) 55%, var(--midnight) 100%);
+  --gradient-gold: linear-gradient(100deg, oklch(0.72 0.11 70), var(--gold-soft) 45%, oklch(0.7 0.12 66));
+  --shadow-lux: 0 30px 90px -40px oklch(0 0 0 / 80%);
+  --shadow-glow: 0 0 60px -12px oklch(0.79 0.13 84 / 45%);
+
+  --glass-bg: oklch(0.24 0.05 18 / 55%);
+  --glass-border: oklch(0.79 0.13 84 / 22%);
+  --hero-overlay: radial-gradient(105% 75% at 50% 45%, oklch(0.13 0.03 20 / 0.62), oklch(0.13 0.03 20 / 0.86) 55%, oklch(0.11 0.02 20 / 0.97));
+  --modal-overlay: rgba(16, 10, 20, 0.85);
+  --sweets-overlay: linear-gradient(to top, oklch(0.14 0.03 20 / 0.9), transparent);
+  --sweets-rakhi-bg: radial-gradient(circle, oklch(0.34 0.1 16), var(--midnight));
+  --wrist-bg: radial-gradient(ellipse at center, oklch(0.24 0.08 18), var(--midnight) 75%);
+  --letter-envelope-bg: linear-gradient(150deg, var(--burgundy), var(--wine));
+  --letter-envelope-top: linear-gradient(160deg, oklch(0.34 0.1 14), var(--burgundy));
+  --letter-paper-bg: linear-gradient(180deg, oklch(0.95 0.02 88), oklch(0.9 0.03 86));
+  --letter-paper-text: oklch(0.26 0.06 20);
+  --nav-scrolled-bg: rgba(16, 10, 20, 0.75);
+}
+
+html.light,
+body.light {
   --midnight: oklch(0.985 0.006 85);
   --wine: oklch(0.96 0.015 25);
   --burgundy: oklch(0.48 0.18 20);
@@ -78,6 +129,19 @@
   --gradient-gold: linear-gradient(100deg, oklch(0.58 0.16 68), oklch(0.72 0.15 80) 45%, oklch(0.54 0.16 64));
   --shadow-lux: 0 20px 60px -15px rgba(180, 140, 100, 0.15), 0 8px 24px -8px rgba(0, 0, 0, 0.06);
   --shadow-glow: 0 0 45px -8px oklch(0.65 0.16 75 / 35%);
+
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: oklch(0.65 0.16 75 / 25%);
+  --hero-overlay: radial-gradient(105% 75% at 50% 45%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.75) 55%, rgba(250, 246, 240, 0.96));
+  --modal-overlay: rgba(0, 0, 0, 0.40);
+  --sweets-overlay: linear-gradient(to top, rgba(255, 255, 255, 0.95), transparent);
+  --sweets-rakhi-bg: radial-gradient(circle, #ffffff, var(--midnight));
+  --wrist-bg: radial-gradient(ellipse at center, #ffffff, var(--midnight) 75%);
+  --letter-envelope-bg: linear-gradient(150deg, #ffffff, #fdf8f4);
+  --letter-envelope-top: linear-gradient(160deg, #faf4eb, #f4eae0);
+  --letter-paper-bg: linear-gradient(180deg, #ffffff, #faf5ee);
+  --letter-paper-text: oklch(0.24 0.04 25);
+  --nav-scrolled-bg: rgba(255, 255, 255, 0.85);
 }
 
 @layer base {
@@ -95,6 +159,7 @@
     font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   h1,
@@ -131,9 +196,9 @@
 }
 
 @utility glass-panel {
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--glass-bg);
   backdrop-filter: blur(20px);
-  border: 1px solid oklch(0.65 0.16 75 / 25%);
+  border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-lux);
 }
 
