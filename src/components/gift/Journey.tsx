@@ -345,7 +345,7 @@ export function JourneySection() {
                 <motion.button
                   onClick={() => setLightbox(i)}
                   whileHover={{ y: -4 }}
-                  className="group relative block w-full overflow-hidden rounded-xl border border-gold/20 bg-white/90 p-0.5 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/15"
+                  className="group relative block w-full overflow-hidden rounded-xl border border-gold/20 bg-white/90 dark:bg-black/90 p-0.5 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/15"
                 >
                   {m.mediaType === "video" ? (
                     <video
@@ -361,7 +361,7 @@ export function JourneySection() {
                       className="w-full h-auto rounded-lg block transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   )}
-                  <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(255,255,255,0.95),transparent_85%)] p-3 text-left">
+                  <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(255,255,255,0.95),transparent_85%)] dark:bg-[linear-gradient(to_top,rgba(0,0,0,0.95),rgba(0,0,0,0.6)_50%,transparent_100%)] p-3 text-left">
                     <span className="block font-display text-lg text-champagne leading-tight">{m.title}</span>
                     {m.date && (
                       <span className="mt-0.5 block text-[0.55rem] uppercase tracking-[0.2em] text-gold/80">
@@ -405,7 +405,7 @@ export function JourneySection() {
               {active.mediaType === "video" ? (
                 <video src={active.mediaUrl} controls className="max-h-[75svh] w-full rounded-xl object-contain" />
               ) : (
-                <div className="flex items-center justify-center max-h-[75svh] overflow-hidden rounded-xl bg-white/90 p-2 border border-gold/30">
+                <div className="flex items-center justify-center max-h-[75svh] overflow-hidden rounded-xl bg-white/90 dark:bg-black/90 p-2 border border-gold/30">
                   <img
                     src={active.mediaUrl}
                     alt={active.title}
